@@ -1,0 +1,7 @@
+*
+!*/
+!.gitignore
+!*.csv
+!generate_excel.py
+!**/raw/
+!**/raw/**
