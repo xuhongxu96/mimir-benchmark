@@ -1,7 +1,6 @@
-*
-!*/
-!.gitignore
-!*.csv
-!generate_excel.py
+.DS_Store
+__pycache__
+*.xlsx
+*/*/*
 !**/raw/
 !**/raw/**
