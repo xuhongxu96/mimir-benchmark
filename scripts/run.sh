@@ -29,3 +29,10 @@ echo $CASES
 ./run_exp_parallel_c.py -s $CASES -r perses_wprobdd_zeroed -o $OUTDIR -j 1
 ./run_exp_parallel_c.py -s $CASES -r perses_dfs_zeroed_no_reg_reduce -o $OUTDIR -j 1
 ./run_exp_parallel_c.py -s $CASES -r perses_wprobdd_zeroed_no_reg_reduce -o $OUTDIR -j 1
+
+./run_exp_parallel_c.py -s $CASES -r hdd_mimir_fine_wprobdd -o $OUTDIR -j 1
+./run_exp_parallel_c.py -s $CASES -r hdd_mimir_dag_wprobdd -o $OUTDIR -j 1
+./run_exp_parallel_c.py -s $CASES -r hdd_mimir_fine_dfs -o $OUTDIR -j 1
+./run_exp_parallel_c.py -s $CASES -r hdd_mimir_dag_dfs -o $OUTDIR -j 1
+./run_exp_parallel_c.py -s $CASES -r hdd_wprobdd -o $OUTDIR -j 1
+./run_exp_parallel_c.py -s $CASES -r hdd_dfs -o $OUTDIR -j 1
