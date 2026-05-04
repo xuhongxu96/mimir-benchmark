@@ -91,6 +91,10 @@ def shorten_sheet_label(name: str) -> str:
     )
 
 
+def is_without_reg_sheet(name: str) -> bool:
+    return "no_reg" in name or name.startswith("hdd_")
+
+
 def read_csv_rows(csv_path: Path) -> tuple[list[str], list[list[object]], dict[str, list[float]]]:
     with csv_path.open(newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
@@ -168,8 +172,8 @@ def write_summary_sheet(workbook, worksheet, summary_rows: list[dict[str, object
     if not summary_rows:
         return
 
-    reg_rows = [row for row in summary_rows if "no_reg" not in row["sheet"]]
-    no_reg_rows = [row for row in summary_rows if "no_reg" in row["sheet"]]
+    reg_rows = [row for row in summary_rows if not is_without_reg_sheet(row["sheet"])]
+    no_reg_rows = [row for row in summary_rows if is_without_reg_sheet(row["sheet"])]
 
     def write_summary_section(title: str, rows: list[dict[str, object]], start_row: int) -> int:
         worksheet.write(start_row, 0, title, header_format)
