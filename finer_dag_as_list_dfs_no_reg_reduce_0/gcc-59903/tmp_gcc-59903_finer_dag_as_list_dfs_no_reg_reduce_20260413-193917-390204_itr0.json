@@ -1,0 +1,11 @@
+{
+    "Subject": "c_benchmarks/gcc-59903",
+    "Reducer": "finer_dag_as_list_dfs_no_reg_reduce",
+    "Environment": null,
+    "Origin token count": 57581,
+    "Iteration": 0,
+    "Query": 5756,
+    "Time": 1094,
+    "Token_remaining": 1710,
+    "Ret_code": 0
+}

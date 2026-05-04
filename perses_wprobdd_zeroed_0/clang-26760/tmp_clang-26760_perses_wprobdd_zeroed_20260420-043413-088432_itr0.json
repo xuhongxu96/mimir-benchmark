@@ -1,0 +1,11 @@
+{
+    "Subject": "c_benchmarks/clang-26760",
+    "Reducer": "perses_wprobdd_zeroed",
+    "Environment": null,
+    "Origin token count": 209577,
+    "Iteration": 0,
+    "Query": 2360,
+    "Time": 834,
+    "Token_remaining": 62,
+    "Ret_code": 0
+}

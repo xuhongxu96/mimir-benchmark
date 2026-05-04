@@ -1,0 +1,11 @@
+{
+    "Subject": "c_benchmarks/clang-26760",
+    "Reducer": "hdd_wprobdd",
+    "Environment": null,
+    "Origin token count": 209577,
+    "Iteration": 0,
+    "Query": 10575,
+    "Time": 1268,
+    "Token_remaining": 225,
+    "Ret_code": 0
+}

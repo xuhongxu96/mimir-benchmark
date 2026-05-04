@@ -1,0 +1,11 @@
+{
+    "Subject": "c_benchmarks/clang-19595",
+    "Reducer": "hdd_mimir_dag_dfs",
+    "Environment": null,
+    "Origin token count": 31280,
+    "Iteration": 0,
+    "Query": 12266,
+    "Time": 5673,
+    "Token_remaining": 339,
+    "Ret_code": 0
+}

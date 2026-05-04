@@ -1,0 +1,11 @@
+{
+    "Subject": "c_benchmarks/gcc-61383",
+    "Reducer": "hdd_mimir_fine_dfs",
+    "Environment": null,
+    "Origin token count": 32449,
+    "Iteration": 0,
+    "Query": 23857,
+    "Time": 2426,
+    "Token_remaining": 460,
+    "Ret_code": 0
+}

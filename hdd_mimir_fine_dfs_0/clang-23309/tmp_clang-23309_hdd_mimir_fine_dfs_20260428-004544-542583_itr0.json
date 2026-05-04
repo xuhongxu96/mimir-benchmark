@@ -1,0 +1,11 @@
+{
+    "Subject": "c_benchmarks/clang-23309",
+    "Reducer": "hdd_mimir_fine_dfs",
+    "Environment": null,
+    "Origin token count": 38647,
+    "Iteration": 0,
+    "Query": 34824,
+    "Time": 3034,
+    "Token_remaining": 1017,
+    "Ret_code": 0
+}

@@ -1,0 +1,11 @@
+{
+    "Subject": "c_benchmarks/clang-23309",
+    "Reducer": "perses_dfs_zeroed_no_reg_reduce",
+    "Environment": null,
+    "Origin token count": 38647,
+    "Iteration": 0,
+    "Query": 8542,
+    "Time": 943,
+    "Token_remaining": 1856,
+    "Ret_code": 0
+}

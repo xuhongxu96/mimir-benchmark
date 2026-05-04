@@ -1,0 +1,11 @@
+{
+    "Subject": "c_benchmarks/gcc-60452",
+    "Reducer": "fine_dag_as_list_dfs",
+    "Environment": null,
+    "Origin token count": 72241,
+    "Iteration": 0,
+    "Query": 4244,
+    "Time": 613,
+    "Token_remaining": 344,
+    "Ret_code": 0
+}

@@ -1,0 +1,11 @@
+{
+    "Subject": "c_benchmarks/gcc-61917",
+    "Reducer": "perses_wprobdd_zeroed_no_reg_reduce",
+    "Environment": null,
+    "Origin token count": 85359,
+    "Iteration": 0,
+    "Query": 5536,
+    "Time": 811,
+    "Token_remaining": 621,
+    "Ret_code": 0
+}

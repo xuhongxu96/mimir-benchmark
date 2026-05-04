@@ -1,0 +1,11 @@
+{
+    "Subject": "c_benchmarks/gcc-70127",
+    "Reducer": "dag_as_list_dfs_no_reg_reduce",
+    "Environment": null,
+    "Origin token count": 154816,
+    "Iteration": 0,
+    "Query": 4248,
+    "Time": 1803,
+    "Token_remaining": 686,
+    "Ret_code": 0
+}

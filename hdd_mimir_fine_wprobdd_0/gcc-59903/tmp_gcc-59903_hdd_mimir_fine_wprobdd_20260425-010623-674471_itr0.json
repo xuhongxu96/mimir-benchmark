@@ -1,0 +1,11 @@
+{
+    "Subject": "c_benchmarks/gcc-59903",
+    "Reducer": "hdd_mimir_fine_wprobdd",
+    "Environment": null,
+    "Origin token count": 57581,
+    "Iteration": 0,
+    "Query": 22154,
+    "Time": 2438,
+    "Token_remaining": 463,
+    "Ret_code": 0
+}

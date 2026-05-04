@@ -1,0 +1,11 @@
+{
+    "Subject": "c_benchmarks/gcc-60452",
+    "Reducer": "hdd_dfs",
+    "Environment": null,
+    "Origin token count": 72241,
+    "Iteration": 0,
+    "Query": 21560,
+    "Time": 1439,
+    "Token_remaining": 790,
+    "Ret_code": 0
+}

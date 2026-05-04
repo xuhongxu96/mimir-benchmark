@@ -1,0 +1,11 @@
+{
+    "Subject": "c_benchmarks/gcc-66186",
+    "Reducer": "perses_dfs_zeroed",
+    "Environment": null,
+    "Origin token count": 47481,
+    "Iteration": 0,
+    "Query": 3822,
+    "Time": 2109,
+    "Token_remaining": 329,
+    "Ret_code": 0
+}

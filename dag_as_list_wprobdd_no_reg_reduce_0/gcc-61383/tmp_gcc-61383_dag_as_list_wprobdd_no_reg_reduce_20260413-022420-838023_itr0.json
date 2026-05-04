@@ -1,0 +1,11 @@
+{
+    "Subject": "c_benchmarks/gcc-61383",
+    "Reducer": "dag_as_list_wprobdd_no_reg_reduce",
+    "Environment": null,
+    "Origin token count": 32449,
+    "Iteration": 0,
+    "Query": 5513,
+    "Time": 1209,
+    "Token_remaining": 872,
+    "Ret_code": 0
+}

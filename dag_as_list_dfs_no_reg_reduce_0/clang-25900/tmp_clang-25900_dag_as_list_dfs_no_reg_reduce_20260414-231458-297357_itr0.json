@@ -1,0 +1,11 @@
+{
+    "Subject": "c_benchmarks/clang-25900",
+    "Reducer": "dag_as_list_dfs_no_reg_reduce",
+    "Environment": null,
+    "Origin token count": 78960,
+    "Iteration": 0,
+    "Query": 3018,
+    "Time": 374,
+    "Token_remaining": 722,
+    "Ret_code": 0
+}

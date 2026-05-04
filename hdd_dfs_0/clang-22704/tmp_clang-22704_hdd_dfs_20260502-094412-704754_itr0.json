@@ -1,0 +1,11 @@
+{
+    "Subject": "c_benchmarks/clang-22704",
+    "Reducer": "hdd_dfs",
+    "Environment": null,
+    "Origin token count": 184444,
+    "Iteration": 0,
+    "Query": 8665,
+    "Time": 2100,
+    "Token_remaining": 95,
+    "Ret_code": 0
+}

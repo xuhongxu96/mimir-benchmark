@@ -1,0 +1,11 @@
+{
+    "Subject": "c_benchmarks/clang-26350",
+    "Reducer": "fine_dag_as_list_wprobdd",
+    "Environment": null,
+    "Origin token count": 123811,
+    "Iteration": 0,
+    "Query": 3997,
+    "Time": 2149,
+    "Token_remaining": 250,
+    "Ret_code": 0
+}
