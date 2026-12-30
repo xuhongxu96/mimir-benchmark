@@ -1,0 +1,28 @@
+typedef int int32_t;
+typedef unsigned      uint8_t;
+struct S0 {
+   int32_t f2;
+   int32_t f6;
+};
+       struct S0 g_20                                                 ;
+              uint8_t func_65(         p_66)
+{
+    uint8_t l_109      ;
+if (g_20.f6)
+        goto lbl_93;
+                              (((                          ((                                ((((g_20.f2          ) | (                            (func_65((0L               ))         )))          )))       ))           ));
+                           ((                            ((                            (((        ((        ( (((                        ((((                          ((((                         (((                             (l_109   )) != ((((        ((                         ((                            (p_66    ))         )) ^ (                         ((((g_20.f6 = (((((        p_66)                                                    )               )     )      ))        )       )                      ))))          )        )       ))       ))         )       )         ))         )               )      ))       )         )))           ))       )   ))         ))       );
+{
+    uint8_t l_1454 = 5UL;
+    return l_1454;
+}
+lbl_93:
+func_65(                   );
+{
+    uint8_t l_1454      ;
+    return l_1454;
+}
+}
+int main (    )
+{
+}

@@ -1,0 +1,20 @@
+{
+  "jar_sha256": "c475713ae32c5de8c2c7e9b2793c1794b6f669ed4c22ce4be1422468adcf0768",
+  "jobs": 8,
+  "configs": {
+    "perses": "--query-caching false --enable-latra false --enable-trec false --default-list-minimizer-for-kleene DFS",
+    "mimir_fine": "--query-caching false --enable-latra false --enable-trec false --default-list-minimizer-for-kleene DFS --alg mimir --mimir-reduction-algorithm FINE_DAG_AS_LIST --mimir-further-reduce-nodes-with-zeroed-out-degree false",
+    "mimir_dag": "--query-caching false --enable-latra false --enable-trec false --default-list-minimizer-for-kleene DFS --alg mimir --mimir-reduction-algorithm DAG_AS_LIST --mimir-further-reduce-nodes-with-zeroed-out-degree false",
+    "mimir_fine_zeroed": "--query-caching false --enable-latra false --enable-trec false --default-list-minimizer-for-kleene DFS --alg mimir --mimir-reduction-algorithm FINE_DAG_AS_LIST --mimir-further-reduce-nodes-with-zeroed-out-degree true",
+    "hdd": "--query-caching false --enable-latra false --enable-trec false --default-list-minimizer-for-hdd DFS --alg hdd",
+    "hdd_mimir_fine": "--query-caching false --enable-latra false --enable-trec false --default-list-minimizer-for-hdd DFS --alg hdd-mimir --mimir-reduction-algorithm FINE_DAG_AS_LIST",
+    "creduce": null
+  },
+  "servers": {
+    "c": "--mimir-c-language-server-cmd /tmp/perses/benchmark_v2/binaries/clangd-18/bin/clangd",
+    "java": "--mimir-java-language-server-cmd /tmp/perses/benchmark_v2/binaries/start_jdtls.sh",
+    "rust": "--mimir-rust-language-server-cmd /tmp/perses/benchmark_v2/binaries/rust-analyzer-2026-12-21/rust-analyzer"
+  },
+  "jvm_flags": "-Xmx24g",
+  "memory_in_gb": 108
+}
