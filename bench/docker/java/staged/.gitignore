@@ -1,0 +1,3 @@
+# Large downloaded payloads staged for the build; never committed.
+*.tar.gz
+*.zip

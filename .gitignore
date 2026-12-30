@@ -5,3 +5,8 @@ __pycache__
 !**/raw/
 !**/raw/**
 !**/*.json
+!bench/**
+!fse27/**
+bench/perses/
+bench/benchmark_results/
+bench/binaries/*/
