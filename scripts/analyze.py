@@ -4,7 +4,7 @@
 Reads either the published per-configuration CSVs (Subject,Query,Time,Token_remaining) or
 ReductionBench's results.csv, in which several iterations of a subject are averaged first.
 
-    analyze.py --baseline perses=perses_dfs_zeroed_0.csv --treatment fine=fine_dag_as_list_dfs_0.csv
+    analyze.py --baseline perses=fse27/perses.csv --treatment fine=fse27/mimir_fine.csv
 """
 
 import argparse

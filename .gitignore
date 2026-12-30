@@ -1,12 +1,5 @@
 .DS_Store
-__pycache__
-*.xlsx
-*/*/*
-!**/raw/
-!**/raw/**
-!**/*.json
-!bench/**
-!fse27/**
+__pycache__/
 bench/perses/
 bench/benchmark_results/
 bench/binaries/*/

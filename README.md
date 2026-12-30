@@ -5,7 +5,8 @@ Programs, configurations and results of the Mimir evaluation.
 - `fse27/`: results of the FSE 2027 campaign (December 2026).
 - `bench/`: the programs and the scripts that run them. Needs nothing outside this repository except Docker and Perses.
 - `scripts/analyze.py`: compares two configurations.
-- `configs/` and the top-level `*_0` directories: the April 2026 runs behind the ICSE-NIER submission.
+
+The April 2026 scripts and results behind the ICSE-NIER submission are in the history, at commit `a0f01a4`.
 
 ## Results
 
