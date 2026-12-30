@@ -95,7 +95,7 @@ def main():
     parser.add_argument("--treatment", type=named_path, action="append", required=True)
     parser.add_argument("--exclude", nargs="*", default=[], help="subjects to leave out, e.g. outliers")
     parser.add_argument("--keep-duplicates", action="store_true",
-                        help=f"keep {', '.join(DUPLICATES)}, as the ICSE-NIER submission did")
+                        help=f"keep {', '.join(DUPLICATES)}")
     args = parser.parse_args()
     excluded = list(args.exclude) + ([] if args.keep_duplicates else list(DUPLICATES))
     base_name, base_path = args.baseline
