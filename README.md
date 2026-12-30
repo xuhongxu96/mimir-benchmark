@@ -24,8 +24,8 @@ scripts/analyze.py --baseline perses=fse27/perses.csv --treatment fine=fse27/mim
 18 multi-file Java programs). HDD, `mimir_dag` and C-Reduce ran on C only. Of a multi-file Java
 program, only the primary file is reduced. The complete reducer logs (1 GB) are not kept here.
 
-The jar was built from the code now on the `mimir` branches of `xuhongxu96/perses` and
-`xuhongxu96/perses-private`.
+The jar was built from the code now on the `mimir` branch of
+[`xuhongxu96/perses`](https://github.com/xuhongxu96/perses/tree/mimir).
 
 ## Running
 
@@ -34,7 +34,7 @@ cd bench
 ./install_perses.sh
 ./install_clangd.sh && ./install_jdk17.sh && ./install_jdk21.sh && ./install_jdtls.sh && ./install_rust_analyzer.sh
 docker/c_creduce/build_image.sh              # C-Reduce baseline
-(cd perses && ./setup_overlay.sh && cd public && ./scripts/build-binaries.sh)
+(cd perses && ./scripts/build-binaries.sh)
 
 ./run_campaign.py --output benchmark_results/main
 ./run_campaign.py --output benchmark_results/java_projects --java-projects --jobs 5
