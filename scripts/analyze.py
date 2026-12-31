@@ -79,7 +79,7 @@ def compare(name, base, treat, excluded):
               f"  geomean ratio {math.exp(statistics.mean(map(math.log, ratios))):.3f}"
               f"  better/same/worse {sum(r < 1 for r in ratios)}/{sum(r == 1 for r in ratios)}"
               f"/{sum(r > 1 for r in ratios)}"
-              f"  p={wilcoxon_p([y - x for x, y in zip(b, t)]):.2g}")
+              f"  p={wilcoxon_p([math.log(y / x) for x, y in zip(b, t)]):.2g}")
 
 
 def named_path(text):
