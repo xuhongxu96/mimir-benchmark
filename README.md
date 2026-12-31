@@ -5,6 +5,7 @@ Programs, configurations and results of the Mimir evaluation.
 - `fse27/`: results of the FSE 2027 campaign (December 2026).
 - `bench/`: the programs and the scripts that run them. Needs nothing outside this repository except Docker and Perses.
 - `scripts/analyze.py`: compares two configurations.
+- `demo/`: one small program per language, used in the walkthrough of the paper.
 
 ## Results
 
