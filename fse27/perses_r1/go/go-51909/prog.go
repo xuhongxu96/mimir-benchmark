@@ -1,0 +1,17 @@
+package main
+type None struct{}
+type Response interface {
+}
+type HandlerFunc[Input any] func(Input) Response
+func Operation[Input any](method, path string, h HandlerFunc[Input]) {
+ var input Input
+ h(input)
+}
+func Get[Body any](path string, h HandlerFunc[struct{ Body Body }]) {
+ Operation("GET", path, h)
+}
+func main() {
+ Get("/", func(    struct{ Body None }) Response {
+  return nil
+ })
+}

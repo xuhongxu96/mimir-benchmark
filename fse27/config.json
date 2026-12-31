@@ -13,8 +13,10 @@
   "servers": {
     "c": "--mimir-c-language-server-cmd /tmp/perses/benchmark_v2/binaries/clangd-18/bin/clangd",
     "java": "--mimir-java-language-server-cmd /tmp/perses/benchmark_v2/binaries/start_jdtls.sh",
-    "rust": "--mimir-rust-language-server-cmd /tmp/perses/benchmark_v2/binaries/rust-analyzer-2026-12-21/rust-analyzer"
+    "rust": "--mimir-rust-language-server-cmd /tmp/perses/benchmark_v2/binaries/rust-analyzer-2026-12-21/rust-analyzer",
+    "go": "--mimir-go-language-server-cmd /tmp/perses/benchmark_v2/binaries/gopls-0.25.0/gopls"
   },
   "jvm_flags": "-Xmx24g",
-  "memory_in_gb": 108
+  "memory_in_gb": 108,
+  "go_jar_sha256": "d77256cbdb699e559ada36e2a930fc25125deb270365e7913ccd71ad9b796a9e"
 }

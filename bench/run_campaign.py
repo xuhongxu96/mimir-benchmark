@@ -28,6 +28,7 @@ SERVER = {
     "c": f"--mimir-c-language-server-cmd {BINARIES}/clangd-18/bin/clangd",
     "java": f"--mimir-java-language-server-cmd {BINARIES}/start_jdtls.sh",
     "rust": f"--mimir-rust-language-server-cmd {BINARIES}/rust-analyzer-2026-12-21/rust-analyzer",
+    "go": f"--mimir-go-language-server-cmd {BINARIES}/gopls-0.25.0/gopls",
 }
 
 
@@ -58,6 +59,7 @@ JAVA_PROJECTS = ([f"checkerframework-{n}" for n in (1291, 3020, 3021, 3022, 3619
                  + [f"nullaway-{n}" for n in ("102", "103", "176", "323", "347", "791b", "97")])
 RUST_SUBJECTS = [f"rustc-{n}" for n in
                  (44800, 63791, 65934, 69039, 70746, 77002, 77993, 78336, 78622)]
+GO_SUBJECTS = sorted(d.name for d in (Path(__file__).resolve().parent / "macrobenchmarks/go").iterdir())
 CREDUCE_IMAGE = "cnsun/perses:c_creduce_v1"
 MECHANISM_IMAGE = {"c": "cnsun/perses:perses_part_54_name_clang_trunk",
                    "java": "cnsun/perses:java_v1"}
@@ -89,6 +91,15 @@ def java_projects_plan(repeats: int) -> list[tuple[str, str, str, int]]:
     jobs = []
     for repeat in range(1, repeats + 1):
         batch = [(c, "java", s, repeat) for s in JAVA_PROJECTS for c in ("perses", "mimir_fine")]
+        random.Random(repeat).shuffle(batch)
+        jobs += batch
+    return jobs
+
+
+def go_plan(repeats: int) -> list[tuple[str, str, str, int]]:
+    jobs = []
+    for repeat in range(1, repeats + 1):
+        batch = [(c, "go", s, repeat) for s in GO_SUBJECTS for c in ("perses", "mimir_fine")]
         random.Random(repeat).shuffle(batch)
         jobs += batch
     return jobs
@@ -133,6 +144,8 @@ def main() -> None:
                         help="Log per query whether the candidate compiles; times are not usable.")
     parser.add_argument("--java-projects", action="store_true",
                         help="Run the multi-file Java subjects instead of the main campaign.")
+    parser.add_argument("--go", action="store_true",
+                        help="Run the Go subjects instead of the main campaign.")
     args = parser.parse_args()
     bench, output = Path(__file__).resolve().parent, args.output.resolve()
     if bench not in output.parents:
@@ -156,13 +169,15 @@ def main() -> None:
     def memory_of(job: tuple[str, str, str, int]) -> float:
         directory = bench / "macrobenchmarks" / job[1] / job[2]
         size = max(f.stat().st_size for f in directory.rglob("*")
-                   if f.suffix in (".c", ".java", ".rs"))
+                   if f.suffix in (".c", ".java", ".rs", ".go"))
         return estimate_memory_in_gb(job[0], size / 1024)
 
     if args.mechanism:
         jobs = mechanism_plan(args.mechanism)
     elif args.java_projects:
         jobs = java_projects_plan(args.repeats)
+    elif args.go:
+        jobs = go_plan(args.repeats)
     else:
         jobs = plan(args.repeats)
     pending = [job for job in jobs

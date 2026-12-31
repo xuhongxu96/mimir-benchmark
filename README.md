@@ -21,24 +21,32 @@ scripts/analyze.py --baseline perses=fse27/perses.csv --treatment fine=fse27/mim
 | `language_server_requests.csv` | time, definitions and references of each language server analysis |
 | `mechanism/<config>/<language>/<program>.txt.gz` | one line per query: accepted, milliseconds, compiles, why not |
 
-31 C, 22 Java and 9 Rust programs, 3 repeats, except `mimir_fine_zeroed` (1 repeat, without the
-18 multi-file Java programs). HDD, `mimir_dag` and C-Reduce ran on C only. Of a multi-file Java
+31 C, 22 Java, 9 Rust and 23 Go programs, 3 repeats, except `mimir_fine_zeroed` (1 repeat, without the
+18 multi-file Java programs and Go). HDD, `mimir_dag` and C-Reduce ran on C only. Of a multi-file Java
 program, only the primary file is reduced. The complete reducer logs (1 GB) are not kept here.
 
 The jar was built from the code now on the `mimir` branch of
-[`xuhongxu96/perses`](https://github.com/xuhongxu96/perses/tree/mimir).
+[`xuhongxu96/perses`](https://github.com/xuhongxu96/perses/tree/mimir). Go ran later, with a jar that
+adds support for `gopls`; `config.json` has both checksums.
+
+The Go programs are regression tests of the Go compiler (`test/` at commit `371ba8d4f3f1`, license in
+`bench/macrobenchmarks/go.LICENSE`). They are all the single-file tests that have at least 100 tokens,
+crash one of 12 releases from 1.13 to 1.25.0, compile with another one, and still crash without
+comments, which Perses drops.
 
 ## Running
 
 ```shell
 cd bench
 ./install_perses.sh
-./install_clangd.sh && ./install_jdk17.sh && ./install_jdk21.sh && ./install_jdtls.sh && ./install_rust_analyzer.sh
+./install_clangd.sh && ./install_jdk17.sh && ./install_jdk21.sh && ./install_jdtls.sh && ./install_rust_analyzer.sh && ./install_gopls.sh
 docker/c_creduce/build_image.sh              # C-Reduce baseline
+docker/go/build_image.sh                     # Go releases
 (cd perses && ./scripts/build-binaries.sh)
 
 ./run_campaign.py --output benchmark_results/main
 ./run_campaign.py --output benchmark_results/java_projects --java-projects --jobs 5
+./run_campaign.py --output benchmark_results/go --go
 ./run_campaign.py --output benchmark_results/mechanism --mechanism c
 ./run_campaign.py --output benchmark_results/mechanism_java --mechanism java
 ```

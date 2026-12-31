@@ -20,6 +20,7 @@ from pathlib import Path
 
 DEFAULT_IMAGE = "cnsun/perses:perses_part_54_name_clang_trunk"
 RUST_IMAGE = "cnsun/perses:rust_v1"
+GO_IMAGE = "cnsun/perses:go_v1"
 SMT_IMAGE = "cnsun/perses:smt_v1"
 JAVA_IMAGE = "cnsun/perses:java_v1"
 XML_IMAGE = "cnsun/perses:xml_v1"
@@ -27,12 +28,13 @@ XML_IMAGE = "cnsun/perses:xml_v1"
 # Benchmark directories that need an image other than the default. A benchmark is
 # path-qualified (macrobenchmarks/rust/rustc-78622) and its directory fixes which toolchains its
 # oracle calls, so the image follows from the benchmarks and does not have to be named.
-# Everything absent from here runs in DEFAULT_IMAGE, which carries the C/C++ and Go
-# toolchains; Rust, SMT, the macrobenchmarks/java suite (its pinned Checker Framework/JDK/Gradle
+# Everything absent from here runs in DEFAULT_IMAGE, which carries the C/C++
+# toolchains; Rust, Go, SMT, the macrobenchmarks/java suite (its pinned Checker Framework/JDK/Gradle
 # toolchains) and XML (the Saxon and BaseX jars its oracles read from XML_JAR_DIR) each need a
 # separate one (see the READMEs under docker/).
 IMAGE_BY_BENCHMARK_DIR = {
     "macrobenchmarks/rust": RUST_IMAGE,
+    "macrobenchmarks/go": GO_IMAGE,
     "macrobenchmarks/smt": SMT_IMAGE,
     "macrobenchmarks/java": JAVA_IMAGE,
     "macrobenchmarks/xml": XML_IMAGE,
@@ -105,6 +107,7 @@ def ensure_image(image: str) -> None:
     # which reads as a typo rather than as "you have not published this yet".
     if subprocess.run(["docker", "pull", image]).returncode != 0:
         hint = {RUST_IMAGE: SCRIPT_DIR / "docker" / "rust" / "build_image.sh",
+                GO_IMAGE: SCRIPT_DIR / "docker" / "go" / "build_image.sh",
                 SMT_IMAGE: SCRIPT_DIR / "docker" / "smt" / "build_image.sh",
                 JAVA_IMAGE: SCRIPT_DIR / "docker" / "java" / "build_image.sh",
                 XML_IMAGE: SCRIPT_DIR / "docker" / "xml" / "build_image.sh"}.get(image)
@@ -311,7 +314,7 @@ def parse_args(argv: list[str]) -> tuple[argparse.ArgumentParser, argparse.Names
     parser.add_argument("--image", default=None,
                         help="Docker image to run. Defaults to the one the benchmarks "
                              f"need, from the directory they live in: macrobenchmarks/rust -> "
-                             f"{RUST_IMAGE}, macrobenchmarks/smt -> {SMT_IMAGE}, macrobenchmarks/java -> "
+                             f"{RUST_IMAGE}, macrobenchmarks/go -> {GO_IMAGE}, macrobenchmarks/smt -> {SMT_IMAGE}, macrobenchmarks/java -> "
                              f"{JAVA_IMAGE}, everything else -> {DEFAULT_IMAGE}. Pass this "
                              "only to force a different or custom image.")
     parser.add_argument("--dry-run", action="store_true",
