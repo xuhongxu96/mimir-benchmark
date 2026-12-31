@@ -1,0 +1,8 @@
+*
+!demo
+demo/results
+!bench/docker/rust/install_toolchain.sh
+!bench/docker/go/install_toolchain.sh
+!bench/install_*.sh
+!bench/binaries/start_jdtls.sh
+!bench/macrobenchmarks/c/gcc-71626
